@@ -37,7 +37,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 input,select{width:100%;padding:12px 14px;min-height:48px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
 input::placeholder{color:#8c80ad}
 label{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
-.hide{display:none!important}
+.hide,[hidden]{display:none!important}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .grow{flex:1}
 .glow{background:linear-gradient(90deg,var(--gold),var(--pink) 50%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -334,15 +334,20 @@ details.admin summary{cursor:pointer;font-weight:600;min-height:28px}
 <div id="toasts" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.16.1/dist/mqtt.min.js"></script>
+<script>window.mqtt || document.write('<script src="https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js"><\/script>')</script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>window.qrcode || document.write('<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"><\/script>')</script>
 <script>
 {
 /* ---------- ค่าคงที่ ---------- */
 // เซิร์ฟเวอร์ MQTT สาธารณะ (ฟรี ไม่ต้องสมัคร) จอหลักจะเลือกตัวแรกที่ต่อได้ แล้วใส่ไว้ในลิงก์ QR
+// ตัวที่ใช้พอร์ต 443 อยู่ก่อน เพราะผ่านเครือข่ายที่บล็อกพอร์ตแปลกๆ ได้มากกว่า
 const BROKERS = [
-  "wss://broker.emqx.io:8084/mqtt",
-  "wss://broker.hivemq.com:8884/mqtt",
-  "wss://test.mosquitto.org:8081/mqtt"
+  { url: "wss://public.cloud.shiftr.io", username: "public", password: "public" },
+  { url: "wss://mqtt.eclipseprojects.io/mqtt" },
+  { url: "wss://broker.emqx.io:8084/mqtt" },
+  { url: "wss://broker.hivemq.com:8884/mqtt" },
+  { url: "wss://test.mosquitto.org:8081/mqtt" }
 ];
 const NS = "thai-karaoke-party/v1/";
 const MAX_QUEUE = 100;
@@ -416,13 +421,14 @@ function qrSvg(text) {
 function connectBroker(idx, opts = {}) {
   return new Promise((resolve, reject) => {
     if (typeof mqtt === "undefined") return reject(new Error("nolib"));
-    const c = mqtt.connect(BROKERS[idx], {
+    const { url, ...auth } = BROKERS[idx];
+    const c = mqtt.connect(url, {
       clientId: "tk_" + rand(12).toLowerCase(), clean: true,
-      connectTimeout: 8000, reconnectPeriod: 2500, keepalive: 30, ...opts
+      connectTimeout: 6000, reconnectPeriod: 2500, keepalive: 30, ...auth, ...opts
     });
     let done = false;
     const fail = () => { if (done) return; done = true; c.end(true); reject(new Error("timeout")); };
-    const tm = setTimeout(fail, 9000);
+    const tm = setTimeout(fail, 7000);
     c.on("connect", () => { if (done) return; done = true; clearTimeout(tm); resolve(c); });
     c.on("error", () => {});
   });
@@ -696,7 +702,7 @@ function startHost(code, wantB) {
     c.on("message", (t, m) => { if (t === base + "/req") onReq(m.toString()); });
   }).catch(() => {
     $("#netDot").className = "dot off"; $("#netTxt").textContent = "เชื่อมต่อไม่ได้";
-    toast("เชื่อมต่อเซิร์ฟเวอร์ซิงก์คิวไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วรีเฟรชหน้านี้", true);
+    toast(typeof mqtt === "undefined" ? "โหลดตัวเชื่อมต่อไม่สำเร็จ ลองรีเฟรชหน้านี้" : "เชื่อมต่อเซิร์ฟเวอร์ซิงก์คิวไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วรีเฟรชหน้านี้", true);
   });
 }
 

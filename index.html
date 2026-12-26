@@ -220,6 +220,10 @@ details.admin summary{cursor:pointer;font-weight:600;min-height:28px}
       <h3><span>คิวถัดไป <span id="qCount" class="pill"></span></span>
         <button class="ibtn" id="btnSettings" title="จัดการห้อง">ตั้งค่า</button></h3>
       <div class="qlist" id="hostQueue"></div>
+      <form id="hostAdd" class="row" style="margin-top:auto;padding-top:10px">
+        <input id="hostLink" class="grow" placeholder="วางลิงก์ YouTube เพื่อเพิ่มจากเครื่องนี้" autocomplete="off" style="min-height:44px;padding:8px 12px">
+        <button class="ibtn btn-cyan" type="submit">เพิ่ม</button>
+      </form>
     </div>
   </aside>
 
@@ -614,6 +618,15 @@ function startHost(code, wantB) {
     const uid = btn.closest(".qitem").dataset.uid;
     if (btn.dataset.act === "del") removeItem(uid); else moveItem(uid, -1);
     commit();
+  });
+  $("#hostAdd").addEventListener("submit", e => {
+    e.preventDefault();
+    const vid = parseVid($("#hostLink").value);
+    if (!vid) return toast("ไม่พบลิงก์ YouTube", true);
+    const err = addItem({ vid, title: "", by: "เจ้าของห้อง", cid: "host" });
+    if (err) return toast(err, true);
+    $("#hostLink").value = ""; commit(); toast("เพิ่มเข้าคิวแล้ว");
+    if (!S.now) next();
   });
   $("#btnSkip").onclick = () => next();
   $("#btnPlay").onclick = () => setPlaying(!S.playing);

@@ -7,7 +7,15 @@
 <meta name="description" content="เว็บคาราโอเกะสำหรับปาร์ตี้ จอใหญ่เล่นเพลง YouTube ตามคิว เพื่อนสแกน QR จากมือถือเพื่อวางลิงก์ต่อคิวได้แบบเรียลไทม์ ไม่ต้องล็อกอิน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// โหมดเบาเครื่อง: เปิดเองบนแอนดรอยด์ (ยกเว้นหน้ามือถือของเพื่อน) บังคับได้ด้วย ?lite=1 หรือ ?lite=0
+(function () {
+  var m = /[?&]lite=([01])/.exec(location.search);
+  var lite = m ? m[1] === "1" : !/[#&]join=/i.test(location.hash) && /Android/i.test(navigator.userAgent);
+  if (lite) document.documentElement.className = "lite";
+  else document.write('<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">');
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140a2e'/%3E%3Ccircle cx='32' cy='24' r='12' fill='%23ff3d9a'/%3E%3Crect x='28' y='34' width='8' height='22' rx='4' fill='%232de2e6'/%3E%3C/svg%3E">
 <style>
 /* ===== ปรับสไตล์ได้ที่นี่: เปลี่ยน 4 สีนี้เพื่อเปลี่ยนธีมทั้งเว็บ ===== */
@@ -342,10 +350,16 @@ details.admin summary{cursor:pointer;font-weight:600;min-height:28px}
 </footer>
 <div id="toasts" aria-live="polite"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/mqtt@5.16.1/dist/mqtt.min.js"></script>
-<script>window.mqtt || document.write('<script src="https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js"><\/script>')</script>
-<!-- เบราว์เซอร์เก่า (เช่นบนกล่องแอนดรอยด์) อ่าน mqtt 5 ไม่ออก จึงใช้รุ่น 4 แทน -->
-<script>window.mqtt || document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.8/dist/mqtt.min.js"><\/script>')</script>
+<!-- เบราว์เซอร์เก่า (เช่นบนกล่องแอนดรอยด์) อ่าน mqtt 5 ไม่ออก จึงโหลดรุ่น 4 ตั้งแต่แรก -->
+<script>
+(function () {
+  var v = "5.16.1";
+  try { new Function("var a; a?.b; a ??= 1; class C { x = 1; #y; static { } }"); } catch (e) { v = "4.3.8"; }
+  window.mqttPath = "mqtt@" + v + "/dist/mqtt.min.js";
+  document.write('<script src="https://cdn.jsdelivr.net/npm/' + window.mqttPath + '"><\/script>');
+})();
+</script>
+<script>window.mqtt || document.write('<script src="https://unpkg.com/' + window.mqttPath + '"><\/script>')</script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>window.qrcode || document.write('<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"><\/script>')</script>
 <script>
@@ -881,10 +895,6 @@ function startLanding() {
 const P = new URLSearchParams(location.hash.slice(1));
 const hostCode = (P.get("host") || "").toUpperCase(), joinCode = (P.get("join") || "").toUpperCase();
 const bParam = P.has("b") ? parseInt(P.get("b"), 10) : NaN;
-// โหมดเบาเครื่อง: เปิดเองบนแอนดรอยด์ (ยกเว้นหน้ามือถือของเพื่อน) บังคับได้ด้วย ?lite=1 หรือ ?lite=0
-const liteParam = new URLSearchParams(location.search).get("lite");
-const lite = liteParam ? liteParam === "1" : !validCode(joinCode) && /Android/i.test(navigator.userAgent);
-if (lite) document.documentElement.classList.add("lite");
 if (validCode(hostCode)) startHost(hostCode, Number.isInteger(bParam) ? bParam : null);
 else if (validCode(joinCode)) startGuest(joinCode, Number.isInteger(bParam) ? bParam : null);
 else startLanding();

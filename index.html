@@ -45,11 +45,11 @@ label{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
 .dot{width:8px;height:8px;border-radius:50%;background:#777}
 .dot.on{background:#3dff8f;box-shadow:0 0 10px #3dff8f}
 .dot.off{background:#ff5a5a}
-canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+canvas.fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .view{position:relative;z-index:1}
 footer{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--mute);padding:18px 16px 26px}
 footer a{color:var(--mute)}
-#toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;display:grid;gap:8px;width:min(92vw,460px)}
+#toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;display:grid;gap:8px;width:92vw;max-width:460px}
 .toast{background:#22113f;border:1px solid var(--line);border-left:4px solid var(--cyan);padding:12px 16px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:pop .25s}
 .toast.bad{border-left-color:var(--pink)}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}}
@@ -65,7 +65,7 @@ footer a{color:var(--mute)}
 
 /* ===== Landing ===== */
 #landing{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:32px 16px}
-.hero{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero{width:100%;max-width:1100px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;line-height:1.05}
 .hero p{color:var(--mute);font-size:18px;max-width:34em}
 .mic{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 20px 60px rgba(255,61,154,.35))}
@@ -80,16 +80,16 @@ footer a{color:var(--mute)}
 /* ===== Host (จอหลัก) ===== */
 #host{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,27vw);grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:16px}
 .stage{position:relative;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.6)}
-#player,.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(800px 500px at 50% 40%,#2b0f5e,#0c0620 70%)}
-.idle h2{font-size:clamp(28px,3.6vw,56px);font-weight:800}
-.idle .sub{color:var(--mute);font-size:clamp(16px,1.5vw,22px);margin-top:8px}
-.bigqr{width:min(34vh,340px);aspect-ratio:1;background:#fff;border-radius:22px;padding:16px;margin:22px auto 10px;box-shadow:0 0 60px rgba(45,226,230,.35)}
+#player,.stage iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.idle{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(800px 500px at 50% 40%,#2b0f5e,#0c0620 70%)}
+.idle h2{font-size:40px;font-size:clamp(28px,3.6vw,56px);font-weight:800}
+.idle .sub{color:var(--mute);font-size:18px;font-size:clamp(16px,1.5vw,22px);margin-top:8px}
+.bigqr{width:34vh;height:34vh;max-width:340px;max-height:340px;background:#fff;border-radius:22px;padding:16px;margin:22px auto 10px;box-shadow:0 0 60px rgba(45,226,230,.35)}
 .bigqr svg,.qrbox svg{width:100%;height:100%;display:block}
 .code{font-family:var(--head);font-weight:800;letter-spacing:.12em;color:var(--gold)}
 .countdown{display:flex;gap:12px;justify-content:center;margin-top:18px}
 .countdown div{min-width:84px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
-.countdown b{display:block;font-family:var(--head);font-size:clamp(26px,2.6vw,40px);line-height:1}
+.countdown b{display:block;font-family:var(--head);font-size:32px;font-size:clamp(26px,2.6vw,40px);line-height:1}
 .countdown span{font-size:13px;color:var(--mute)}
 .side{display:flex;flex-direction:column;gap:14px;min-height:0}
 .roomcard{display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;background:rgba(20,10,46,.85);border:1px solid var(--line)}
@@ -107,11 +107,11 @@ footer a{color:var(--mute)}
 .ctrls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .vol{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
 .vol input{width:110px;min-height:auto;padding:0}
-.start{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(8,3,20,.82);backdrop-filter:blur(6px);text-align:center;padding:20px}
+.start{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;display:grid;place-items:center;background:rgba(8,3,20,.82);backdrop-filter:blur(6px);text-align:center;padding:20px}
 .start h2{font-size:clamp(30px,4vw,52px);font-weight:800;margin-bottom:10px}
 .start p{color:var(--mute);margin:0 0 24px}
 .start button{font-size:22px;padding:16px 34px}
-dialog{background:#170a35;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px;width:min(520px,94vw);box-shadow:0 30px 90px rgba(0,0,0,.7)}
+dialog{background:#170a35;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px;width:94vw;max-width:520px;box-shadow:0 30px 90px rgba(0,0,0,.7)}
 dialog::backdrop{background:rgba(5,2,15,.7)}
 dialog h3{font-size:22px;margin-bottom:14px}
 .field{margin-bottom:14px}
@@ -133,6 +133,11 @@ details.admin{border-radius:16px;border:1px solid var(--line);background:var(--c
 details.admin summary{cursor:pointer;font-weight:600;min-height:28px}
 .closed{text-align:center;padding:40px 16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== โหมดเบาเครื่อง (กล่อง/ทีวีแอนดรอยด์) ===== */
+.lite *{animation:none!important;transition:none!important;box-shadow:none!important;filter:none!important;backdrop-filter:none!important}
+.lite body,.lite .idle{background:var(--bg)}
+.lite canvas.fx{display:none}
 </style>
 </head>
 <body>
@@ -339,6 +344,8 @@ details.admin summary{cursor:pointer;font-weight:600;min-height:28px}
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.16.1/dist/mqtt.min.js"></script>
 <script>window.mqtt || document.write('<script src="https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js"><\/script>')</script>
+<!-- เบราว์เซอร์เก่า (เช่นบนกล่องแอนดรอยด์) อ่าน mqtt 5 ไม่ออก จึงใช้รุ่น 4 แทน -->
+<script>window.mqtt || document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.8/dist/mqtt.min.js"><\/script>')</script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>window.qrcode || document.write('<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"><\/script>')</script>
 <script>
@@ -359,7 +366,7 @@ const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
 /* ---------- ตัวช่วย ---------- */
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rand = (n, a = ALPHA) => { const b = crypto.getRandomValues(new Uint32Array(n)); return Array.from(b, x => a[x % a.length]).join(""); };
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -367,7 +374,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch {} }
 };
 const thumb = vid => `https://i.ytimg.com/vi/${encodeURIComponent(vid)}/mqdefault.jpg`;
-const clean = (s, n) => String(s ?? "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, n);
+const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f]/g, "").trim().slice(0, n);
 const validCode = c => typeof c === "string" && /^[A-Z0-9]{6}$/.test(c);
 const mark = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
 const validVid = v => typeof v === "string" && /^[\w-]{11}$/.test(v);
@@ -473,7 +480,7 @@ const fx = (() => {
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
     requestAnimationFrame(tick);
   }
-  return { start() { if (still || on) return; on = true; requestAnimationFrame(tick); }, stop() { on = false; ctx.clearRect(0, 0, cv.width, cv.height); parts = []; } };
+  return { start() { if (still || on || document.documentElement.classList.contains("lite")) return; on = true; requestAnimationFrame(tick); }, stop() { on = false; ctx.clearRect(0, 0, cv.width, cv.height); parts = []; } };
 })();
 
 /* ---------- นับถอยหลังปีใหม่ ---------- */
@@ -833,7 +840,8 @@ function startGuest(code, b) {
   };
   $("#btnAdminOff").onclick = () => setAdmin(null);
   $("#adminCtl").addEventListener("click", e => {
-    const op = e.target.closest("button[data-op]")?.dataset.op; if (!op) return;
+    const btn = e.target.closest("button[data-op]"); if (!btn) return;
+    const op = btn.dataset.op;
     waitAck(send({ t: "ctl", op, pin: admin }), "สั่งงานแล้ว", ok => { if (!ok) setAdmin(null); });
   });
   try { const p = sessionStorage.getItem("tk_pin_" + code); if (p) setAdmin(p); } catch {}
@@ -873,6 +881,10 @@ function startLanding() {
 const P = new URLSearchParams(location.hash.slice(1));
 const hostCode = (P.get("host") || "").toUpperCase(), joinCode = (P.get("join") || "").toUpperCase();
 const bParam = P.has("b") ? parseInt(P.get("b"), 10) : NaN;
+// โหมดเบาเครื่อง: เปิดเองบนแอนดรอยด์ (ยกเว้นหน้ามือถือของเพื่อน) บังคับได้ด้วย ?lite=1 หรือ ?lite=0
+const liteParam = new URLSearchParams(location.search).get("lite");
+const lite = liteParam ? liteParam === "1" : !validCode(joinCode) && /Android/i.test(navigator.userAgent);
+if (lite) document.documentElement.classList.add("lite");
 if (validCode(hostCode)) startHost(hostCode, Number.isInteger(bParam) ? bParam : null);
 else if (validCode(joinCode)) startGuest(joinCode, Number.isInteger(bParam) ? bParam : null);
 else startLanding();
